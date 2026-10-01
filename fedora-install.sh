@@ -34,6 +34,9 @@ add_repos() {
 	if [ ! -f /etc/yum.repos.d/shells:zsh-users:zsh-autosuggestions.repo ]; then
 		sudo dnf config-manager addrepo --from-repofile="https://download.opensuse.org/repositories/shells:zsh-users:zsh-autosuggestions/Fedora_Rawhide/shells:zsh-users:zsh-autosuggestions.repo"
 	fi
+	if rpm -q rpmsphere-release >/dev/null 2>&1; then
+		sudo dnf install -y "https://github.com/rpmsphere/noarch/raw/master/r/rpmsphere-release-$(rpm -E %fedora)-1.noarch.rpm"
+	fi
 
 	# Add AMD/ATI specific repositories if applicable
 	if lspci | grep -iE 'VGA|3D|Display' | grep -iqE 'AMD'; then
