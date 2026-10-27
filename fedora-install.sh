@@ -264,6 +264,8 @@ install_applications() {
 		fd-find
 		libsecret-devel
 		pkg-config
+		tcpdump
+		tshark
 	)
 
 	# Desktop & Applications Packages
