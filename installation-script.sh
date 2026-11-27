@@ -316,7 +316,7 @@ if ! grep -q "# Source: https://github.com/HubertasVin/dotfiles/blob/main/.tmux.
 	cat $CONFIGS_DIR/.zshrc > $HOME/.zshrc
 
 	sudo chsh -s $(which zsh)
-	brew install zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search
+	brew install zsh-syntax-highlighting zsh-history-substring-search
 	brew install jandedobbeleer/oh-my-posh/oh-my-posh
 
 	mkdir -p $HOME/.config/alacritty/
