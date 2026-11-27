@@ -20,7 +20,7 @@ add_repos() {
 
 	log "Adding additional repositories..."
 	if [ ! -f /etc/yum.repos.d/terra.repo ]; then
-		sudo dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+		sudo dnf install -y --nogpgcheck --repofrompath 'terra-install,https://repos.fyralabs.com/terra$releasever' terra-release
 	fi
 	if [ ! -f /etc/yum.repos.d/docker-ce.repo ]; then
 		sudo dnf config-manager addrepo --from-repofile="https://download.docker.com/linux/fedora/docker-ce.repo"
