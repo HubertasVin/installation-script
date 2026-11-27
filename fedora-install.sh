@@ -22,14 +22,8 @@ add_repos() {
 	if [ ! -f /etc/yum.repos.d/terra.repo ]; then
 		sudo dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 	fi
-	if [ ! -f /etc/yum.repos.d/gh-cli.repo ]; then
-		sudo dnf config-manager addrepo --from-repofile="https://cli.github.com/packages/rpm/gh-cli.repo"
-	fi
 	if [ ! -f /etc/yum.repos.d/docker-ce.repo ]; then
 		sudo dnf config-manager addrepo --from-repofile="https://download.docker.com/linux/fedora/docker-ce.repo"
-	fi
-	if [ ! -f /etc/yum.repos.d/shells:zsh-users:zsh-autosuggestions.repo ]; then
-		sudo dnf config-manager addrepo --from-repofile="https://download.opensuse.org/repositories/shells:zsh-users:zsh-autosuggestions/Fedora_Rawhide/shells:zsh-users:zsh-autosuggestions.repo"
 	fi
 	if rpm -q rpmsphere-release >/dev/null 2>&1; then
 		sudo dnf install -y "https://github.com/rpmsphere/noarch/raw/master/r/rpmsphere-release-$(rpm -E %fedora)-1.noarch.rpm"
@@ -241,6 +235,7 @@ install_applications() {
 		rustfmt
 		cargo
 		zsh
+		zsh-autosuggestions
 		php
 		ansible
 		ansible-vault
