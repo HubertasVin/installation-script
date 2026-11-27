@@ -165,7 +165,7 @@ install_applications() {
 			sudo dnf copr enable ilyaz/LACT -y
 		fi
 		sudo dnf install -y mesa-dri-drivers mesa-vulkan-drivers vulkan-tools \
-			mesa-va-drivers libva-utils \
+			mesa-va-drivers mesa-vdpau-drivers libva-utils \
 			mesa-dri-drivers.i686 mesa-vulkan-drivers.i686 \
 			rocm rocm-opencl rocm-hip
 	fi
@@ -323,7 +323,7 @@ install_applications() {
 	sudo dnf install -y --skip-unavailable --allowerasing temurin-11-jdk temurin-17-jdk
 	sudo dnf group install -y d-development c-development development-tools
 	# Fix HEVC decoding problems
-	sudo dnf install -y --allowerasing libva libva-utils mesa-va-drivers-freeworld mesa-vdpau-drivers-freeworld
+	sudo dnf install -y --allowerasing libva libva-utils mesa-va-drivers-freeworld
 	sudo dnf group upgrade multimedia --setopt="install_weak_deps=False" --exclude=PackageKit-gstreamer-plugin
 
 	log "Removing LibreOffice and installing OnlyOffice..."
