@@ -165,7 +165,7 @@ install_applications() {
 			sudo dnf copr enable ilyaz/LACT -y
 		fi
 		sudo dnf install -y mesa-dri-drivers mesa-vulkan-drivers vulkan-tools \
-			mesa-va-drivers mesa-vdpau-drivers libva-utils \
+			mesa-va-drivers libva-utils \
 			mesa-dri-drivers.i686 mesa-vulkan-drivers.i686 \
 			rocm rocm-opencl rocm-hip
 	fi
