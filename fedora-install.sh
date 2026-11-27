@@ -19,9 +19,6 @@ add_repos() {
 	sudo dnf -y install "https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
 
 	log "Adding additional repositories..."
-	if [ ! -f /etc/yum.repos.d/winehq.repo ]; then
-		sudo dnf config-manager addrepo --from-repofile="https://dl.winehq.org/wine-builds/fedora/$(rpm -E %fedora)/winehq.repo"
-	fi
 	if [ ! -f /etc/yum.repos.d/terra.repo ]; then
 		sudo dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 	fi
@@ -264,6 +261,7 @@ install_applications() {
 		fd-find
 		libsecret-devel
 		pkg-config
+		wine
 	)
 
 	# Desktop & Applications Packages
@@ -273,7 +271,6 @@ install_applications() {
 		ffmpeg-free-devel
 		gstreamer1-plugin-openh264
 		mozilla-openh264
-		wine
 		sassc
 		lm_sensors
 		wl-clipboard
