@@ -259,6 +259,7 @@ install_applications() {
 		tcpdump
 		tshark
 		wine
+		at
 	)
 
 	# Desktop & Applications Packages

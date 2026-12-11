@@ -438,6 +438,9 @@ if [ ! -d $HOME/.config/systemd/user ] || [ $(find $HOME/.config/systemd/user -t
 	# Enable user level .service files
 	systemctl --user daemon-reload
 	systemctl --user enable ${user_units[@]}
+
+	# Enable atd service
+	sudo systemctl enable --now atd
 fi
 
 #-------- Restoring backups --------
